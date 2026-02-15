@@ -1,0 +1,9 @@
+scheduler:
+  poller:
+    batch-size: 5
+    max-concurrency: 3
+    min-interval: 50ms
+    max-interval: 500ms
+    job-execution-timeout: 5s
+    stale-timeout: 10s
+    stale-check-interval: 5s
