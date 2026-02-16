@@ -9,10 +9,13 @@ recurring job support via cron expressions, and horizontal scalability through P
 
 > **Raw SQL**: Every SQL query is handwritten using Spring's DatabaseClient.
 This provides full visibility into database operations and removes ORM complexity while maintaining a reactive, non-blocking database access.
+
 > **PostgreSQL usage**: Multiple service instances coordinate job claiming exclusively through PostgreSQL using `FOR UPDATE SKIP LOCKED`.
 This removes the need for additional coordination infrastructure while providing an atomic, contention-free job distribution.
+
 > **Testing**: The system includes unit tests with MockK and BDD integration tests using Cucumber with Testcontainers,
 running against real PostgreSQL instances.
+
 > **Reactive stack**: Built entirely with Spring WebFlux and Kotlin coroutines,
 providing non-blocking I/O from HTTP request handling through database access.
 
@@ -265,12 +268,12 @@ flowchart TD
     JOB_REPO --> DB
     METRICS_REPO --> DB
 
-    classDef api fill:#e3f2fd,stroke:#1565c0
-    classDef service fill:#f3e5f5,stroke:#6a1b9a
-    classDef worker fill:#e8f5e8,stroke:#2e7d32
-    classDef handler fill:#fff3e0,stroke:#ef6c00
-    classDef data fill:#fce4ec,stroke:#ad1457
-    classDef infra fill:#f5f5f5,stroke:#424242
+    classDef api fill:#e3f2fd,stroke:#1565c0,color:#000
+    classDef service fill:#f3e5f5,stroke:#6a1b9a,color:#000
+    classDef worker fill:#e8f5e8,stroke:#2e7d32,color:#000
+    classDef handler fill:#fff3e0,stroke:#ef6c00,color:#000
+    classDef data fill:#fce4ec,stroke:#ad1457,color:#000
+    classDef infra fill:#f5f5f5,stroke:#424242,color:#000
 
     class JOB_CTRL,METRICS_CTRL api
     class JOB_SVC,METRICS_SVC service
