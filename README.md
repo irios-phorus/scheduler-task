@@ -289,7 +289,7 @@ flowchart TD
 **API layer**
 
 The REST controllers handle HTTP request/response mapping and delegate to services.
-JobController manages job CRUD operations while MetricsController exposes queue statistics and health checks.
+JobController manages job CRUD operations while MetricsController exposes queue statistics.
 
 **Service layer**
 
