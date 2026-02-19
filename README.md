@@ -413,7 +413,7 @@ sequenceDiagram
 
 The query combines selection and locking in one atomic operation:
 - `FOR UPDATE` locks selected rows
-- `SKIP LOCKED` skips rows already locked by other instances (no blocking)
+- `SKIP LOCKED` skips rows already locked by other instances
 - The UPDATE immediately marks jobs as CLAIMED with the instance ID
 - RETURNING provides the claimed jobs back in the same call
 
@@ -451,7 +451,7 @@ flowchart TD
 <details>
 <summary><b>Exponential backoff with jitter</b></summary>
 
-The retry delay follows the formula: `baseDelay * 2^(attempt-1) * (1 + jitter)`
+The retry delay follows the formula: `min(baseDelay * 2^(attempt-1), maxDelay) * (1 + jitter)`
 
 Starting from a base delay, each subsequent retry doubles the wait time.
 A random jitter factor between -20% and +20% is applied to spread out retries when many jobs fail at the same time.
@@ -855,7 +855,7 @@ For high-throughput scenarios, consider:
 <details>
 <summary><b>Monitoring</b></summary>
 
-In production, integrate the metrics endpoint with your monitoring stack, andcreate proper alerts.
+In production, integrate the metrics endpoint with your monitoring stack, and create proper alerts.
 Key metrics to watch:
 - Pending job count (growing backlog would indicate capacity issues)
 - Failed job count (increasing failures may indicate handler bugs or external service issues)
